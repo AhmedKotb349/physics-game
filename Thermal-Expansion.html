@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thermal Expansion</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Quantity of Heat</a>
+            <a href="Temperature.html">Temperature</a>
+            <a href="Thermal-Expansion.html">Thermal Expansion</a>
+            <a href="Zeroth-Law.html">Zeroth Law</a>
+            <a href="Heat-Transfer.html">Heat Transfer</a>
+        </nav>
+        <h1><i class="fas fa-expand"></i> Thermal Expansion</h1>
+        <p>Calculate linear, area, and volume expansion of materials.</p>
+    </header>
+
+    <main>
+        <div class="main-content">
+            <section id="tutorial">
+                <h2><i class="fas fa-book-open"></i> How to Use</h2>
+                <p>Select material, enter initial dimensions and temperature change to calculate expansions.</p>
+            </section>
+
+            <section id="material-section">
+                <div class="control-group">
+                    <label for="material"><i class="fas fa-atom"></i> Material:</label>
+                    <select id="material">
+                        <option value="">Choose material</option>
+                        <option value="steel">Steel</option>
+                        <option value="aluminum">Aluminum</option>
+                        <option value="copper">Copper</option>
+                        <option value="glass">Glass</option>
+                        <option value="mercury">Mercury</option>
+                    </select>
+                </div>
+                <div id="properties" style="display: none;">
+                    <h3>Material Properties</h3>
+                    <p id="prop-text"></p>
+                </div>
+            </section>
+
+            <section id="inputs" style="display: none;">
+                <div class="control-group">
+                    <label for="length"><i class="fas fa-ruler"></i> Initial Length (m):</label>
+                    <input type="number" id="length" min="0.01" step="0.01" value="1">
+                </div>
+                <div class="control-group">
+                    <label for="area"><i class="fas fa-square"></i> Initial Area (m²):</label>
+                    <input type="number" id="area" min="0.01" step="0.01" value="1">
+                </div>
+                <div class="control-group">
+                    <label for="volume"><i class="fas fa-cube"></i> Initial Volume (m³):</label>
+                    <input type="number" id="volume" min="0.01" step="0.01" value="1">
+                </div>
+                <div class="control-group">
+                    <label for="deltaT"><i class="fas fa-thermometer"></i> ΔT (°C):</label>
+                    <input type="number" id="deltaT" value="10">
+                </div>
+                <button id="calculateBtn"><i class="fas fa-calculator"></i> Calculate Expansions</button>
+            </section>
+
+            <section id="results" style="display: none;">
+                <h3>Expansion Results</h3>
+                <p id="linearDisplay">ΔL: -- m</p>
+                <p id="areaDisplay">ΔA: -- m²</p>
+                <p id="volumeDisplay">ΔV: -- m³</p>
+                <button id="restartBtn"><i class="fas fa-redo"></i> Restart</button>
+            </section>
+        </div>
+        <aside id="calculator" style="display: none;">
+            <h3><i class="fas fa-calculator"></i> Calculator</h3>
+            <input type="text" id="calc-display" readonly>
+            <div class="calc-buttons">
+                <button class="calc-btn number" data-value="7">7</button>
+                <button class="calc-btn number" data-value="8">8</button>
+                <button class="calc-btn number" data-value="9">9</button>
+                <button class="calc-btn operation" data-value="/">÷</button>
+                <button class="calc-btn number" data-value="4">4</button>
+                <button class="calc-btn number" data-value="5">5</button>
+                <button class="calc-btn number" data-value="6">6</button>
+                <button class="calc-btn operation" data-value="*">×</button>
+                <button class="calc-btn number" data-value="1">1</button>
+                <button class="calc-btn number" data-value="2">2</button>
+                <button class="calc-btn number" data-value="3">3</button>
+                <button class="calc-btn operation" data-value="-">-</button>
+                <button class="calc-btn number" data-value="0">0</button>
+                <button class="calc-btn number" data-value=".">.</button>
+                <button class="calc-btn equals" data-value="=">=</button>
+                <button class="calc-btn operation" data-value="+">+</button>
+                <button class="calc-btn operation" data-value="sin">sin</button>
+                <button class="calc-btn operation" data-value="cos">cos</button>
+                <button class="calc-btn operation" data-value="tan">tan</button>
+                <button class="calc-btn operation" data-value="log">log</button>
+                <button class="calc-btn operation" data-value="ln">ln</button>
+                <button class="calc-btn operation" data-value="sqrt">√</button>
+                <button class="calc-btn operation" data-value="^">^</button>
+                <button class="calc-btn operation" data-value="(">(</button>
+                <button class="calc-btn operation" data-value=")">)</button>
+                <button id="clear-calc">C</button>
+                <button class="calc-btn" data-value="DEL">DEL</button>
+            </div>
+        </aside>
+    </main>
+
+    <footer>
+        <p><i class="fas fa-graduation-cap"></i> Educational tool for physics enthusiasts. Built with love.</p>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>

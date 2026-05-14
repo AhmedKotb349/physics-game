@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Quantity of Heat</a>
+            <a href="Temperature.html">Temperature</a>
+            <a href="Thermal-Expansion.html">Thermal Expansion</a>
+            <a href="Zeroth-Law.html">Zeroth Law</a>
+            <a href="Heat-Transfer.html">Heat Transfer</a>
+        </nav>
+        <h1><i class="fas fa-thermometer-half"></i> Temperature</h1>
+        <p>Calculate temperature conversions and differences in different scales.</p>
+    </header>
+
+    <main>
+        <div class="main-content">
+            <section id="tutorial">
+                <h2><i class="fas fa-book-open"></i> How to Use</h2>
+                <p>Enter temperature in one scale and convert to others, or calculate temperature differences.</p>
+            </section>
+
+            <section id="inputs">
+                <div class="control-group">
+                    <label for="inputScale"><i class="fas fa-list"></i> Input Scale:</label>
+                    <select id="inputScale">
+                        <option value="celsius">Celsius (°C)</option>
+                        <option value="fahrenheit">Fahrenheit (°F)</option>
+                        <option value="kelvin">Kelvin (K)</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="tempInput"><i class="fas fa-thermometer"></i> Temperature:</label>
+                    <input type="number" id="tempInput" value="0">
+                </div>
+                <button id="convertBtn"><i class="fas fa-exchange-alt"></i> Convert</button>
+            </section>
+
+            <section id="results" style="display: none;">
+                <h3>Converted Temperatures</h3>
+                <p id="celsiusDisplay">Celsius: -- °C</p>
+                <p id="fahrenheitDisplay">Fahrenheit: -- °F</p>
+                <p id="kelvinDisplay">Kelvin: -- K</p>
+                <button id="restartBtn"><i class="fas fa-redo"></i> Restart</button>
+            </section>
+
+            <section id="diff-section">
+                <h3>Temperature Difference</h3>
+                <div class="control-group">
+                    <label for="diffScale"><i class="fas fa-list"></i> Scale for ΔT:</label>
+                    <select id="diffScale">
+                        <option value="celsius">Celsius (°C)</option>
+                        <option value="fahrenheit">Fahrenheit (°F)</option>
+                        <option value="kelvin">Kelvin (K)</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="temp1"><i class="fas fa-thermometer-empty"></i> Temp 1:</label>
+                    <input type="number" id="temp1" value="0">
+                </div>
+                <div class="control-group">
+                    <label for="temp2"><i class="fas fa-thermometer-full"></i> Temp 2:</label>
+                    <input type="number" id="temp2" value="100">
+                </div>
+                                <button id="diffBtn"><i class="fas fa-minus"></i> Calculate ΔT</button>
+                <div id="diffResults" style="display: none;">
+                    <p id="diffCelsius">ΔT in Celsius: -- °C</p>
+                    <p id="diffFahrenheit">ΔT in Fahrenheit: -- °F</p>
+                    <p id="diffKelvin">ΔT in Kelvin: -- K</p>
+                </div>
+                <button id="restartDiffBtn" style="display: none;"><i class="fas fa-redo"></i> Restart ΔT</button>
+
+            </section>
+        </div>
+        <aside id="calculator">
+            <h3><i class="fas fa-calculator"></i> Calculator</h3>
+            <input type="text" id="calc-display" readonly>
+            <div class="calc-buttons">
+                <button class="calc-btn number" data-value="7">7</button>
+                <button class="calc-btn number" data-value="8">8</button>
+                <button class="calc-btn number" data-value="9">9</button>
+                <button class="calc-btn operation" data-value="/">÷</button>
+                <button class="calc-btn number" data-value="4">4</button>
+                <button class="calc-btn number" data-value="5">5</button>
+                <button class="calc-btn number" data-value="6">6</button>
+                <button class="calc-btn operation" data-value="*">×</button>
+                <button class="calc-btn number" data-value="1">1</button>
+                <button class="calc-btn number" data-value="2">2</button>
+                <button class="calc-btn number" data-value="3">3</button>
+                <button class="calc-btn operation" data-value="-">-</button>
+                <button class="calc-btn number" data-value="0">0</button>
+                <button class="calc-btn number" data-value=".">.</button>
+                <button class="calc-btn equals" data-value="=">=</button>
+                <button class="calc-btn operation" data-value="+">+</button>
+                <button class="calc-btn operation" data-value="sin">sin</button>
+                <button class="calc-btn operation" data-value="cos">cos</button>
+                <button class="calc-btn operation" data-value="tan">tan</button>
+                <button class="calc-btn operation" data-value="log">log</button>
+                <button class="calc-btn operation" data-value="ln">ln</button>
+                <button class="calc-btn operation" data-value="sqrt">√</button>
+                <button class="calc-btn operation" data-value="^">^</button>
+                <button class="calc-btn operation" data-value="(">(</button>
+                <button class="calc-btn operation" data-value=")">)</button>
+                <button id="clear-calc">C</button>
+                <button class="calc-btn" data-value="DEL">DEL</button>
+            </div>
+        </aside>
+    </main>
+
+    <footer>
+        <p><i class="fas fa-graduation-cap"></i> Educational tool for physics enthusiasts. Built with love.</p>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
